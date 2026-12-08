@@ -1,0 +1,33 @@
+
+{% extends 'base.html' %}
+{% block content %}
+
+<header class="cabecalho remover">
+    <h1>Confirmar remoção</h1>
+    <p>Verifique o produto antes de continuar.</p>
+</header>
+
+<section class="tabela-container remover">
+
+    <h2>Tem certeza de que deseja remover este produto?</h2>
+
+    <p><strong>Produto:</strong> {{ produto.nome }}</p>
+    <p><strong>Código:</strong> {{ produto.codigo }}</p>
+    <p><strong>Categoria:</strong> {{ produto.categoria }}</p>
+    <p><strong>Preço:</strong> R$ {{ produto.preco|floatformat:2 }}</p>
+
+    <form method="POST" class="acoes-linha remover">
+        {% csrf_token %}
+
+        <button type="submit" name="confirmar" class="acao-remover acao-longo">
+            Sim, remover produto
+        </button>
+
+        <a href="{% url 'ver_sistema' %}" class="acao-cancelar acao-longo">
+            Não, manter produto
+        </a>
+    </form>
+
+</section>
+
+{% endblock %}

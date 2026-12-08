@@ -1,0 +1,93 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<header class="cabecalho">
+    <h1>Sistema</h1>
+    <p>Gerencie os produtos adicionados ao sistema.</p>
+</header>
+
+<section class="resumo">
+    <div class="card-resumo">
+        <span>Itens no sistema</span>
+        <h2>{{ quantidade_sistema }}</h2>
+    </div>
+
+    <div class="card-resumo">
+        <span>Valor total</span>
+        <h2>R$ {{ total|floatformat:2 }}</h2>
+    </div>
+</section>
+
+<form method="GET" class="busca">
+    <select name="filtro">
+        <option value="tudo" {% if filtro == 'tudo' or not filtro %}selected{% endif %}>
+            Tudo (Nome ou Código)
+        </option>
+        <option value="nome" {% if filtro == 'nome' %}selected{% endif %}>
+            Nome
+        </option>
+        <option value="codigo" {% if filtro == 'codigo' %}selected{% endif %}>
+            Código
+        </option>
+    </select>
+
+    <input type="text" name="busca" placeholder="Pesquisar produto..." value="{{ busca }}">
+
+    <button type="submit">Pesquisar</button>
+
+</form>
+
+<section class="tabela-container">
+    <h2 class="titulo-tabela">Produtos adicionados</h2>
+
+    {% if sistema %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Produto</th>
+                    <th>Categoria</th>
+                    <th>Preço</th>
+                    <th>Quantidade</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in sistema %}
+                    <tr>
+                        <td>{{ item.codigo }}</td>
+                        <td>{{ item.nome }}</td>
+                        <td>{{ item.categoria }}</td>
+                        <td>R$ {{ item.preco|floatformat:2 }}</td>
+                        <td>{{ item.quantidade }}</td>
+                        <td>
+                            <div class="acoes-linha">
+                                <a href="{% url 'editar_produto' item.id %}" class="acao-alterar">
+                                    Alterar
+                                </a>
+
+                                <a href="{% url 'remover_do_sistema' item.id %}" class="acao-remover">
+                                    Remover
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="vazio">Nenhum produto encontrado no sistema.</p>
+    {% endif %}
+</section>
+
+<div style="margin-top: 15px; text-align: center;">
+    <a href="{% url 'estoque' %}" class="botao-voltar">
+        Voltar ao estoque
+    </a>
+</div>
+
+{% endblock %}

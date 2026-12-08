@@ -1,0 +1,98 @@
+
+{% extends 'base.html' %}
+{% block content %}
+
+<header class="cabecalho">
+    <div>
+        <h1>Controle de Estoque</h1>
+        <p>Gerenciamento de produtos do supermercado</p>
+    </div>
+</header>
+
+<section class="resumo">
+    <div class="card-resumo">
+        <span>Total de produtos</span>
+        <h2>{{ total }}</h2>
+    </div>
+
+    <div class="card-resumo alerta">
+        <span>Estoque baixo</span>
+        <h2>{{ baixo }}</h2>
+    </div>
+</section>
+
+<form method="GET" class="busca">
+    <select name="filtro" aria-label="Filtrar por">
+        <option value="tudo" {% if filtro == 'tudo' or not filtro %}selected{% endif %}>
+            Tudo (Nome ou Código)
+        </option>
+        <option value="nome" {% if filtro == 'nome' %}selected{% endif %}>
+            Nome
+        </option>
+        <option value="codigo" {% if filtro == 'codigo' %}selected{% endif %}>
+            Código
+        </option>
+    </select>
+
+    <input
+        type="text"
+        name="busca"
+        placeholder="Pesquisar produto..."
+        value="{{ busca }}"
+    >
+
+    <button type="submit">Pesquisar</button>
+</form>
+
+<section class="tabela-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Produto</th>
+                <th>Categoria</th>
+                <th>Preço</th>
+                <th>Quantidade</th>
+                <th>Status</th>
+                <th>Configuração</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for produto in produtos %}
+                <tr>
+                    <td>{{ produto.codigo }}</td>
+                    <td>{{ produto.nome }}</td>
+                    <td>{{ produto.categoria }}</td>
+                    <td>R$ {{ produto.preco|floatformat:2 }}</td>
+                    <td>{{ produto.quantidade }}</td>
+
+                    <td>
+                        {% if produto.quantidade == 0 %}
+                            <span class="status esgotado">Esgotado</span>
+                        {% elif produto.quantidade <= produto.estoque_minimo %}
+                            <span class="status baixo">Estoque baixo</span>
+                        {% else %}
+                            <span class="status normal">Normal</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <form action="{% url 'adicionar_ao_sistema' produto.id %}" method="post">
+                            {% csrf_token %}
+                            <button type="submit" class="botao-add-sistema">
+                                ⚙️ Alterar
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="7" class="vazio">Nenhum produto encontrado.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+{% endblock %}

@@ -1,0 +1,103 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<header class="cabecalho">
+    <h1>
+        {% if confirmacao %}Confirmar cadastro{% else %}Adicionar Produto{% endif %}
+    </h1>
+    <p>
+        {% if confirmacao %}
+            Confira os dados antes de cadastrar o produto.
+        {% else %}
+            Cadastre um novo produto no estoque.
+        {% endif %}
+    </p>
+</header>
+
+<section class="tabela-container">
+
+    {% if confirmacao %}
+
+        <h2>Tem certeza de que deseja adicionar este produto?</h2>
+
+        <p><strong>Código:</strong> {{ dados.codigo }}</p>
+        <p><strong>Produto:</strong> {{ dados.nome }}</p>
+        <p><strong>Categoria:</strong> {{ dados.categoria }}</p>
+        <p><strong>Preço:</strong> R$ {{ dados.preco }}</p>
+        <p><strong>Quantidade:</strong> {{ dados.quantidade }}</p>
+        <p><strong>Estoque mínimo:</strong> {{ dados.estoque_minimo }}</p>
+
+        <form method="POST" class="acoes-linha">
+            {% csrf_token %}
+
+            {% for campo, valor in dados.items %}
+                <input type="hidden" name="{{ campo }}" value="{{ valor }}">
+            {% endfor %}
+
+            <button type="submit" name="confirmar" class="acao-confirmar acao-longo">
+                Sim, adicionar produto
+            </button>
+
+            <a href="{% url 'novo_produto' %}" class="acao-cancelar acao-longo">
+                Não, voltar
+            </a>
+        </form>
+
+    {% else %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div>
+                <label for="codigo">Código</label>
+                <input type="text" id="codigo" name="codigo" required>
+            </div>
+
+            <div>
+                <label for="nome">Nome do produto</label>
+                <input type="text" id="nome" name="nome" required>
+            </div>
+
+            <div>
+                <label for="categoria">Categoria</label>
+                <select id="categoria" name="categoria">
+                    {% for valor, rotulo in categorias %}
+                        <option value="{{ valor }}">{{ rotulo }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label for="preco">Preço (R$)</label>
+                <input type="number" step="0.01" min="0" id="preco" name="preco" value="0.00" required>
+            </div>
+
+            <div>
+                <label for="quantidade">Quantidade</label>
+                <input type="number" min="0" id="quantidade" name="quantidade" value="0" required>
+            </div>
+
+            <div>
+                <label for="estoque_minimo">Estoque mínimo</label>
+                <input type="number" min="0" id="estoque_minimo" name="estoque_minimo" value="0" required>
+            </div>
+
+            <div class="acoes-linha">
+                <button type="submit" class="acao-confirmar">
+                    Continuar
+                </button>
+
+                <a href="{% url 'estoque' %}" class="acao-cancelar">
+                    Cancelar
+                </a>
+            </div>
+        </form>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

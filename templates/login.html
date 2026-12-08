@@ -1,0 +1,137 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Sistema de Estoque</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f3f5f7;
+            font-family: Arial, sans-serif;
+        }
+
+        .login-container {
+            width: 380px;
+            max-width: 90%;
+            padding: 40px;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 5px 25px #00000012;
+        }
+
+        .login-container h1 {
+            color: #263445;
+            font-size: 25px;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .login-container p {
+            color: #84909c;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            color: #394858;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #dce1e6;
+            border-radius: 7px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #3478c5;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 7px;
+            background: #3478c5;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2863a5;
+        }
+
+        .erro {
+            color: #d33;
+            font-size: 13px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <h1>Sistema de Estoque</h1>
+    <p>Entre com sua conta para continuar</p>
+
+    {% if form.errors %}
+        <div class="erro">
+            Usuário ou senha incorretos.
+        </div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label for="username">Usuário</label>
+        <input
+            type="text"
+            name="username"
+            id="username"
+            placeholder="Digite seu usuário"
+            required
+            autofocus
+        >
+
+        <label for="password">Senha</label>
+        <input
+            type="password"
+            name="password"
+            id="password"
+            placeholder="Digite sua senha"
+            required
+        >
+
+        <button type="submit">Entrar</button>
+    </form>
+
+</div>
+
+</body>
+</html>
